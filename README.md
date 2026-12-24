@@ -1,135 +1,47 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="CaffeineOSS — caffeinate your mac" width="100%">
-</p>
+# Cafe
 
-<p align="center">
-  <img alt="platform" src="https://img.shields.io/badge/platform-macOS%2013%2B-1b1207?style=flat-square&logo=apple">
-  <img alt="language" src="https://img.shields.io/badge/Swift-6-ff9f43?style=flat-square&logo=swift&logoColor=white">
-  <img alt="deps" src="https://img.shields.io/badge/dependencies-0-2c1c0d?style=flat-square">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-e9b878?style=flat-square">
-  <img alt="kexts" src="https://img.shields.io/badge/kernel%20extensions-none-3b2410?style=flat-square">
-</p>
+Cafe is a macOS 13+ menu bar utility. Opening the app starts a 30-minute session. Open the cup menu to check the end time, restart the timer for 30 minutes or 1, 2 or 5 hours, or stop. When off, choose Keep Awake Indefinitely to start without a timer.
 
-<h3 align="center">A tiny menu-bar app that stops your Mac from falling asleep. One click. Filled cup = awake. ☕</h3>
+Cafe uses the macOS `caffeinate` tool to keep your Mac awake while the lid is open. Ordinary sessions need no administrator permission and leave your system sleep settings alone. You can decline notifications and still use Cafe.
 
----
+## Closed-lid mode
 
-## The story (or: why this exists at all)
+During a session, choose **Allow Closed Lid for This Session…** from the cup menu. Read the warning and approve the macOS administrator prompt if you want to continue. Cafe never sees or saves your password. If you cancel, the ordinary timer keeps running. Wait for **Lid can be closed** before closing your Mac.
 
-I wanted the classic coffee-cup-in-the-menu-bar thing. Easy, right? Except my **work laptop's MDM** had other plans:
+This option disables sleep system-wide. A closed Mac can get hot and drain its battery. Keep it ventilated and out of bags. Changing the timer keeps your choice for the current session. To turn this mode off without ending the timer, choose **Stop Allowing Closed Lid**.
 
-1. Tried [**KeepingYouAwake**](https://github.com/newmarcel/KeepingYouAwake) → blocked.
-2. Tried the classic **Caffeine** app → blocked.
-3. Tried dropping a **LaunchAgent** → turns out the MDM had made `~/Library/LaunchAgents` *root-owned*. Blocked.
+The helper tries to restore sleep when you stop, the timer expires, or Cafe exits, including after a crash. If both Cafe and the helper stop unexpectedly or power is lost, reopen Cafe. If you see a warning, choose **Restore Normal Sleep…** and approve the prompt. The setting can remain disabled until recovery succeeds.
 
-At that point it was personal. Downloaded apps get a quarantine flag and have to clear notarization + an endpoint-management allowlist — but a binary **you compile locally** has no quarantine flag and isn't a pre-built app the MDM recognizes. So I got bored, opened a `.swift` file, and wrote my own in ~120 lines.
+Cafe leaves a pre-existing disabled sleep setting alone. Avoid running multiple utilities that change the same setting during a session, since Cafe cannot distinguish their changes from its own.
 
-**CaffeineOSS wasn't a real project.** It's not on Homebrew, it wasn't on GitHub, the name didn't exist. I just built it because I was bored and the corporate firewall made me angry. Now it's here. ☕
+If you open two copies of Cafe 1.3 under the same macOS account, both can run timers. Only the first manages closed-lid mode. After it quits, open the other copy’s menu to check for any unfinished recovery.
 
----
+## Install a test build
 
-## What it actually does
+Stop your session and quit the previous version before replacing it. If you used closed-lid mode, check that sleep was restored first. You can check the `SleepDisabled` line in `pmset -g` in Terminal. A value of `0` means sleep is enabled.
 
-When you flip it on, CaffeineOSS does exactly what you'd type by hand — nothing exotic, just Apple's own tools:
+Open `Cafe-1.3-Compact.dmg`. In the **Install Cafe** window, drag Cafe onto Applications, then eject the image. Open Cafe from Applications and look for the cup in the menu bar. There is no Dock icon.
 
-```bash
-caffeinate -dimsu              # prevent display / idle / disk / system sleep + keep "user active"
-sudo pmset -a disablesleep 1   # also stop the forced sleep that happens when you CLOSE THE LID
-```
+Test builds use an ad hoc signature and have no Apple notarization. macOS may block a downloaded copy on first launch. If you trust the source and have verified the download, follow [Apple’s instructions for opening an unverified app](https://support.apple.com/en-us/102445). Managed Macs may restrict this option.
 
-- It launches `caffeinate -dimsu` as a child process and keeps it alive for as long as you're awake.
-- It flips `pmset disablesleep` so the Mac **stays awake even with the lid shut** (great for leaving `claude` running overnight). That part needs root, so you get **one native admin prompt per toggle**.
+## Build and test
 
-Everything is undone the moment you toggle off, when a timer expires, or when you quit — so the laptop sleeps normally again the second you're done.
+On a Mac with the Xcode Command Line Tools installed, run these commands from the project folder as needed.
 
-> [!NOTE]
-> The first cut of this app only held a single `PreventUserIdleDisplaySleep` IOKit assertion (== `caffeinate -d`). That keeps the screen on while the lid is **open**, but the Mac still sleeps the instant you close the lid. `disablesleep` is the only thing that defeats clamshell sleep — which is why the lid-closed case now works.
+| Command | Result |
+| --- | --- |
+| `./build.sh` | Builds and verifies `Cafe.app` for Apple Silicon and Intel Macs running macOS 13 or later. |
+| `./package-dmg.sh` | Rebuilds Cafe, creates `dist/Cafe-<version>-Compact.dmg`, and verifies the image, Finder layout, background, app signature and Applications shortcut. |
+| `bash test.sh` | Runs the session tests in a macOS desktop session with simulated power settings. |
 
-- 🟤 **Outline cup** = sleep allowed (normal)
-- ☕ **Filled cup** = staying awake (lid open *and* closed)
-- ⏱ **Timed modes** — awake for 30 min / 1 h / 2 h / 5 h, then auto-off
-- 🪶 **Featherweight** — one Swift file, zero dependencies, no Dock icon (menu-bar only)
+Packaging needs Python 3 and internet access on the first run to download two pinned packages into the project’s `.dmg-tools/` environment. People installing Cafe from the DMG need neither Python nor these packages.
 
----
+Neither build command installs or launches Cafe. The default bundle identifier is `io.github.yc-codes.Cafe`. Set `BUNDLE_ID` to override it. macOS treats a changed identifier as a separate app and may ask for notification permission again.
 
-## Install (build it yourself — that's the whole point)
+## Before sharing a build
 
-You need the Xcode Command Line Tools (`xcode-select --install`). Then:
+- Test the downloaded disk image on Apple Silicon and Intel Macs. Check first launch, notifications, the timer and Quit from a standard user account.
+- On a test Mac with sleep enabled, cancel the administrator prompt and confirm the timer continues without changing `SleepDisabled`.
+- Approve a short closed-lid session while the Mac is attended. Check that it stays awake with the lid closed and that `SleepDisabled` returns to `0` after Stop, timer expiry and Quit in separate runs. Verify normal sleep before putting the Mac away.
 
-```bash
-git clone https://github.com/kuberwastaken/caffeineOSS.git
-cd caffeineOSS
-./build.sh
-open CaffeineOSS.app
-```
-
-`build.sh` compiles `main.swift`, wraps it in a proper `.app` bundle, and **ad-hoc signs it locally** — so there's no quarantine flag for an MDM/Gatekeeper to choke on.
-
-> [!TIP]
-> Because you compiled it yourself, there's no `com.apple.quarantine` attribute and nothing for notarization gates to reject. This is exactly why it runs where the prebuilt apps didn't.
-
----
-
-## Start at login (survives reboots)
-
-The clean way is a LaunchAgent — but if your MDM has locked down `~/Library/LaunchAgents` (mine had), use the per-user **Login Items** list instead, which doesn't need that directory:
-
-```bash
-osascript -e 'tell application "System Events" to make login item at end with properties {path:"'$PWD'/CaffeineOSS.app", hidden:true, name:"CaffeineOSS"}'
-```
-
-Verify it took:
-
-```bash
-osascript -e 'tell application "System Events" to get name of every login item'
-```
-
-You can also do this by hand in **System Settings → General → Login Items → +**.
-
----
-
-## Uninstall
-
-```bash
-# stop it
-osascript -e 'quit app "CaffeineOSS"'
-# remove from login items
-osascript -e 'tell application "System Events" to delete login item "CaffeineOSS"'
-# delete the build
-rm -rf CaffeineOSS.app
-```
-
----
-
-## No-install fallback
-
-If even a locally-built app gets blocked, macOS ships the original. Zero install, zero app:
-
-```bash
-caffeinate -d        # keep display awake until Ctrl-C
-caffeinate -t 3600   # awake for 1 hour
-caffeinate make      # awake until `make` finishes
-```
-
-CaffeineOSS is really just a friendly coffee cup glued on top of that idea.
-
----
-
-## Project layout
-
-```
-caffeineOSS/
-├── main.swift        # the entire app (~120 lines)
-├── build.sh          # compile → .app bundle → ad-hoc sign
-├── assets/
-│   └── banner.svg    # the cup up top
-└── README.md
-```
-
----
-
-## License
-
-MIT — see [LICENSE](LICENSE). Do whatever you want with it. ☕
-
-<p align="center"><sub>Built because I was bored and the corporate firewall made me angry.</sub></p>
+Based on CaffeineOSS. The original documentation is in [UPSTREAM.md](UPSTREAM.md).

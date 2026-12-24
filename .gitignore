@@ -8,3 +8,6 @@ CaffeineOSS.app/
 # logs
 /tmp/caffeineoss.*.log
 *.log
+
+Cafe.app/
+/dist/
