@@ -4,7 +4,7 @@
 
 Keep your Mac awake.
 
-[Download for Mac](https://github.com/yc-codes/Cafe/releases) · macOS 13 or later · Apple silicon and Intel
+[Download for Mac](https://github.com/yc-codes/Cafe/releases/latest/download/Cafe.dmg) · macOS 13 or later · Apple silicon and Intel
 
 ## Features
 
