@@ -1,0 +1,180 @@
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #1c1917;
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 5rem);
+  width: min(56rem, 100% - 2.5rem);
+  padding-block: 3rem;
+}
+
+h1, p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: -5px;
+  font-size: 3rem;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: 1rem;
+  font-size: clamp(1.125rem, 2.2vw, 1.25rem);
+  text-wrap: balance;
+}
+
+ul {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 2rem 0;
+  list-style: none;
+  color: #44403c;
+  text-wrap: balance;
+}
+
+li, .links, a {
+  display: flex;
+  align-items: center;
+}
+
+svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+li svg {
+  color: #9c5238;
+  margin-right: 0.75rem;
+}
+
+.links {
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+a {
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.download {
+  gap: 0.5rem;
+  padding-inline: 1.25rem;
+  border-radius: 0.625rem;
+  background: #1c1917;
+  color: white;
+}
+
+.download:hover {
+  background: #44403c;
+  text-decoration: none;
+}
+
+.compatibility {
+  margin-top: 0.75rem;
+  color: #78716c;
+  font-size: 0.8125rem;
+}
+
+.preview {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #eee4d8;
+  font-variant-numeric: tabular-nums;
+}
+
+.menubar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.25rem 1.25rem;
+  background: #f7f3ee;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.menubar svg {
+  padding: 0.25rem 0.5rem;
+  background: #e7dfd6;
+  border-radius: 0.375rem;
+}
+
+.menu {
+  margin: 0.5rem 5% 2rem auto;
+  width: min(90%, 19rem);
+  box-sizing: border-box;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.875rem;
+  background: #fffcf7;
+  box-shadow: 0 0 0 1px #471f1714, 0 8px 20px #471f171a;
+  font-size: 0.9375rem;
+  line-height: 2;
+}
+
+.status {
+  color: #6b625c;
+  font-size: 0.875rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #e7dfd6;
+  margin-block: 0.375rem;
+}
+
+@media (max-width: 48rem) {
+  main {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .download {
+    padding-inline: 0.875rem;
+  }
+
+  .menu {
+    padding-inline: 0.75rem;
+  }
+
+  .menu, .status {
+    font-size: 0.8125rem;
+  }
+
+  .links {
+    gap: 1rem;
+  }
+}

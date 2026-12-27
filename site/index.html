@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafe — Keep your Mac awake</title>
+  <meta name="description" content="Keep your Mac awake. Set a timer, stay awake indefinitely, or allow the lid to close for one session.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <div>
+      <h1><img src="icon.svg" width="72" height="72" alt="">Cafe</h1>
+      <p class="intro">Keep your Mac awake.</p>
+
+      <ul aria-label="Features">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          Set a timer from 30 minutes to 5 hours.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12C9 8 8 7.5 6.5 7.5a4.5 4.5 0 0 0 0 9C10.5 16.5 13.5 7.5 17.5 7.5a4.5 4.5 0 0 1 0 9C16 16.5 15 16 12 12Z"/>
+          </svg>
+          Keep your Mac awake indefinitely.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="12" rx="2"/>
+            <path d="M2 19h20"/>
+          </svg>
+          Use closed-lid mode for one session.
+        </li>
+      </ul>
+
+      <div class="links">
+        <a class="download" href="https://github.com/yc-codes/Cafe/releases">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+          </svg>
+          Download for Mac
+        </a>
+        <a href="https://github.com/yc-codes/Cafe">GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11"/>
+          </svg>
+        </a>
+      </div>
+      <p class="compatibility">macOS 13 or later · Apple silicon and Intel</p>
+    </div>
+
+    <div class="preview" role="img" aria-label="Cafe menu showing an active 30-minute session, closed-lid controls and timer presets.">
+      <div class="menubar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M3 6h15v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/>
+          <path d="M18 7h1a3 3 0 0 1 0 6h-2M2 20h17"/>
+        </svg>
+        9:41 AM
+      </div>
+      <div class="menu">
+        <div class="status">Awake until 10:11 AM · Lid open only</div>
+        <div>Stop Keeping Awake</div>
+        <div>Allow Closed Lid for This Session…</div>
+        <hr>
+        <div>Awake for 30 minutes</div>
+        <div>Awake for 1 hour</div>
+        <div>Awake for 2 hours</div>
+        <div>Awake for 5 hours</div>
+        <hr>
+        <div>Quit</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

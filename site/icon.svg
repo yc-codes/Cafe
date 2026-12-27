@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Cafe app icon">
+  <defs>
+    <linearGradient id="cafe-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9c5238"/>
+      <stop offset="100%" stop-color="#471f17"/>
+    </linearGradient>
+  </defs>
+  <rect x="72" y="72" width="880" height="880" rx="196" fill="url(#cafe-tile)"/>
+  <path d="M615 473 C807 448 762 605 602 611" fill="none" stroke="#ffe8c4" stroke-width="42" stroke-linecap="round"/>
+  <path d="M300 440 L647 440 C647 585 590 684 472 684 C354 684 300 585 300 440 Z" fill="#ffe8c4"/>
+  <path d="M278 738 L674 738" fill="none" stroke="#ffe8c4" stroke-width="37" stroke-linecap="round"/>
+  <path d="M423 380 C361 327 493 304 441 251" fill="none" stroke="#ffe8c4" stroke-width="30" stroke-linecap="round"/>
+  <path d="M522 380 C460 327 592 304 540 251" fill="none" stroke="#ffe8c4" stroke-width="30" stroke-linecap="round"/>
+</svg>
