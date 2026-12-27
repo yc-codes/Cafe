@@ -71,9 +71,16 @@ new_case() {
 }
 writes() { local got; got=$(tr '\n' ' ' < "$CASE/log"); [ "$got" = "$1" ] || fail "$2: writes were '$got', expected '$1'"; }
 state() { [ "$(cat "$CASE/state")" = "$1" ] || fail "$2: SleepDisabled should be $1"; }
-# Scenarios share nothing but the read-only mocks, so they run at the same time.
+# Limit concurrent AppKit launches on hosted runners so scheduling delays
+# don't dominate the main-thread responsiveness checks.
 jobs_started=()
-start() { ( "$@" ) > "$tmp/$*.result" 2>&1 & jobs_started+=("$!:$*"); }
+start() {
+    if [[ ${GITHUB_ACTIONS:-} == true && ${#jobs_started[@]} -ge 3 ]]; then
+        finish
+    fi
+    ( "$@" ) > "$tmp/$*.result" 2>&1 &
+    jobs_started+=("$!:$*")
+}
 finish() {
     local job failed=0
     for job in "${jobs_started[@]}"; do
