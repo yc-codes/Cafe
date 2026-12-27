@@ -1,0 +1,45 @@
+name: Release Cafe for Mac
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: cafe-release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Test awake sessions and sleep recovery
+        run: bash test.sh
+
+      - name: Build and verify the universal disk image
+        run: |
+          ./package-dmg.sh
+          version=$(plutil -extract CFBundleShortVersionString raw Cafe.app/Contents/Info.plist)
+          mv "dist/Cafe-$version-Compact.dmg" dist/Cafe.dmg
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          cd dist
+          shasum -a 256 Cafe.dmg > Cafe.dmg.sha256
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" dist/Cafe.dmg dist/Cafe.dmg.sha256 \
+            --target "$GITHUB_SHA" --title "Cafe $VERSION" --latest --notes-file - <<'NOTES'
+          Download **Cafe.dmg** for macOS 13 or later on Apple silicon or Intel.
+          Open the disk image and drag Cafe to Applications.
+
+          Cafe is ad hoc signed and has not been notarized by Apple. macOS may block the first launch.
+
+          Closed-lid mode requires administrator approval. Keep your Mac ventilated and out of bags while it is awake.
+          NOTES
